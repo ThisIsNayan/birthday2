@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday GEDU BABY 🎈</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Quicksand:wght@400;500;600;700&display=swap');
+
+  :root{
+    --cream:#FFF4E0;
+    --coral:#FF6B6B;
+    --orange:#FFA94D;
+    --brown:#4A3F35;
+    --yellow:#FFD93D;
+    --mint:#7FD8BE;
+    --paper:#FFFBF2;
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+
+  html,body{
+    background:var(--cream);
+    color:var(--brown);
+    font-family:'Quicksand',sans-serif;
+    overflow-x:hidden;
+    min-height:100vh;
+  }
+
+  body{
+    position:relative;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:24px;
+  }
+
+  /* ---------- Background atmosphere ---------- */
+  .sky{
+    position:fixed;
+    inset:0;
+    z-index:0;
+    background:
+      radial-gradient(circle at 15% 20%, rgba(255,217,61,0.25), transparent 40%),
+      radial-gradient(circle at 85% 75%, rgba(255,107,107,0.18), transparent 45%),
+      radial-gradient(circle at 80% 15%, rgba(127,216,190,0.18), transparent 40%),
+      var(--cream);
+    overflow:hidden;
+  }
+
+  .balloon{
+    position:absolute;
+    bottom:-180px;
+    width:60px;
+    height:74px;
+    border-radius:50% 50% 50% 50% / 60% 60% 40% 40%;
+    opacity:0.85;
+    animation: float-up linear infinite;
+  }
+  .balloon::after{
+    content:'';
+    position:absolute;
+    bottom:-26px;
+    left:50%;
+    width:2px;
+    height:26px;
+    background:rgba(74,63,53,0.35);
+    transform:translateX(-50%);
+  }
+  .balloon::before{
+    content:'';
+    position:absolute;
+    top:-7px;
+    left:50%;
+    width:8px;
+    height:8px;
+    background:inherit;
+    clip-path:polygon(0 0, 100% 0, 50% 100%);
+    transform:translateX(-50%);
+  }
+
+  @keyframes float-up{
+    0%{ transform:translateY(0) translateX(0) rotate(0deg); }
+    50%{ transform:translateY(-60vh) translateX(20px) rotate(4deg); }
+    100%{ transform:translateY(-120vh) translateX(-10px) rotate(-4deg); }
+  }
+
+  .b1{left:6%; background:var(--coral); animation-duration:16s; animation-delay:0s;}
+  .b2{left:18%; background:var(--yellow); width:46px; height:58px; animation-duration:13s; animation-delay:2s;}
+  .b3{left:32%; background:var(--mint); animation-duration:19s; animation-delay:5s;}
+  .b4{left:62%; background:var(--orange); width:52px; height:64px; animation-duration:15s; animation-delay:1s;}
+  .b5{left:78%; background:var(--coral); animation-duration:18s; animation-delay:4s;}
+  .b6{left:90%; background:var(--yellow); width:44px; height:54px; animation-duration:14s; animation-delay:7s;}
+  .b7{left:48%; background:var(--mint); width:50px; height:62px; animation-duration:21s; animation-delay:3s;}
+
+  /* ---------- Main card ---------- */
+  .stage{
+    position:relative;
+    z-index:2;
+    width:100%;
+    max-width:560px;
+    text-align:center;
+  }
+
+  .badge{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    width:84px;
+    height:84px;
+    border-radius:50%;
+    background:var(--coral);
+    color:var(--paper);
+    font-family:'Baloo 2',sans-serif;
+    font-weight:800;
+    font-size:2.1rem;
+    box-shadow:0 8px 0 rgba(74,63,53,0.15), 0 10px 30px rgba(255,107,107,0.4);
+    transform:rotate(-8deg);
+    margin-bottom:18px;
+    position:relative;
+    animation: pop-in 0.7s cubic-bezier(.34,1.56,.64,1) both;
+  }
+  .badge span{
+    transform:rotate(8deg);
+    display:block;
+  }
+  .badge::after{
+    content:'finally!';
+    position:absolute;
+    bottom:-26px;
+    left:50%;
+    transform:translateX(-50%) rotate(8deg);
+    font-family:'Quicksand',sans-serif;
+    font-size:0.62rem;
+    font-weight:700;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    color:var(--brown);
+    opacity:0.55;
+    white-space:nowrap;
+  }
+
+  @keyframes pop-in{
+    0%{ opacity:0; transform:scale(0.4) rotate(-8deg); }
+    100%{ opacity:1; transform:scale(1) rotate(-8deg); }
+  }
+
+  .eyebrow{
+    font-size:0.95rem;
+    font-weight:700;
+    letter-spacing:0.18em;
+    text-transform:uppercase;
+    color:var(--coral);
+    margin-bottom:6px;
+    margin-top:8px;
+    opacity:0;
+    animation: rise 0.6s ease 0.2s forwards;
+  }
+
+  h1{
+    font-family:'Baloo 2',sans-serif;
+    font-weight:800;
+    font-size:clamp(2.4rem, 9vw, 3.6rem);
+    line-height:1.05;
+    color:var(--brown);
+    margin-bottom:4px;
+    opacity:0;
+    animation: rise 0.6s ease 0.35s forwards;
+  }
+
+  .name{
+    font-family:'Baloo 2',sans-serif;
+    font-weight:700;
+    font-size:clamp(1.6rem, 6vw, 2.3rem);
+    color:var(--coral);
+    margin-bottom:18px;
+    opacity:0;
+    animation: rise 0.6s ease 0.5s forwards;
+  }
+  .name .heart{
+    display:inline-block;
+    animation: heartbeat 1.4s ease-in-out infinite;
+  }
+
+  @keyframes heartbeat{
+    0%,100%{ transform:scale(1); }
+    25%{ transform:scale(1.18); }
+    40%{ transform:scale(1); }
+  }
+
+  @keyframes rise{
+    from{ opacity:0; transform:translateY(16px); }
+    to{ opacity:1; transform:translateY(0); }
+  }
+
+  .tagline{
+    font-size:1rem;
+    font-weight:500;
+    color:var(--brown);
+    opacity:0;
+    max-width:380px;
+    margin:0 auto 34px;
+    line-height:1.5;
+    animation: rise 0.6s ease 0.65s forwards;
+  }
+  .tagline strong{ color:var(--orange); font-weight:700; }
+
+  .btn{
+    font-family:'Baloo 2',sans-serif;
+    font-size:1.05rem;
+    font-weight:700;
+    color:var(--paper);
+    background:var(--coral);
+    border:none;
+    padding:16px 36px;
+    border-radius:50px;
+    cursor:pointer;
+    box-shadow:0 6px 0 #d44f4f, 0 10px 24px rgba(255,107,107,0.35);
+    transition:transform 0.15s ease, box-shadow 0.15s ease;
+    opacity:0;
+    animation: rise 0.6s ease 0.8s forwards;
+    letter-spacing:0.02em;
+  }
+  .btn:hover{
+    transform:translateY(-2px);
+  }
+  .btn:active{
+    transform:translateY(3px);
+    box-shadow:0 3px 0 #d44f4f, 0 6px 16px rgba(255,107,107,0.3);
+  }
+  .btn:focus-visible{
+    outline:3px solid var(--brown);
+    outline-offset:3px;
+  }
+
+  /* ---------- Envelope overlay ---------- */
+  .overlay{
+    position:fixed;
+    inset:0;
+    z-index:10;
+    background:rgba(74,63,53,0.45);
+    backdrop-filter:blur(3px);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:24px;
+    opacity:0;
+    pointer-events:none;
+    transition:opacity 0.35s ease;
+  }
+  .overlay.show{
+    opacity:1;
+    pointer-events:auto;
+  }
+
+  .letter{
+    background:var(--paper);
+    max-width:480px;
+    width:100%;
+    max-height:85vh;
+    overflow-y:auto;
+    border-radius:18px;
+    padding:38px 32px 30px;
+    position:relative;
+    box-shadow:0 30px 60px rgba(0,0,0,0.3);
+    transform:scale(0.85) translateY(30px);
+    opacity:0;
+    transition:transform 0.4s cubic-bezier(.34,1.56,.64,1), opacity 0.4s ease;
+    border-top:8px solid var(--orange);
+  }
+  .overlay.show .letter{
+    transform:scale(1) translateY(0);
+    opacity:1;
+  }
+
+  .letter-eyebrow{
+    font-family:'Baloo 2',sans-serif;
+    font-weight:700;
+    font-size:1.3rem;
+    color:var(--coral);
+    margin-bottom:18px;
+    text-align:center;
+  }
+
+  .letter-body{
+    font-size:1.02rem;
+    line-height:1.85;
+    color:var(--brown);
+    white-space:pre-wrap;
+    text-align:left;
+  }
+
+  .signoff{
+    margin-top:22px;
+    text-align:right;
+    font-family:'Baloo 2',sans-serif;
+    font-weight:700;
+    color:var(--orange);
+    font-size:1.1rem;
+  }
+
+  .close-btn{
+    position:absolute;
+    top:14px;
+    right:16px;
+    background:none;
+    border:none;
+    font-size:1.4rem;
+    color:var(--brown);
+    opacity:0.5;
+    cursor:pointer;
+    line-height:1;
+    padding:6px;
+  }
+  .close-btn:hover{ opacity:1; }
+  .close-btn:focus-visible{
+    outline:2px solid var(--coral);
+    outline-offset:2px;
+    border-radius:6px;
+  }
+
+  /* ---------- Confetti burst ---------- */
+  .confetti-piece{
+    position:fixed;
+    top:-20px;
+    width:10px;
+    height:14px;
+    z-index:20;
+    pointer-events:none;
+    animation: confetti-fall linear forwards;
+  }
+  @keyframes confetti-fall{
+    to{ transform:translateY(110vh) rotate(540deg); opacity:0.3; }
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    .balloon, .badge, .name .heart{ animation:none !important; }
+    .eyebrow, h1, .name, .tagline, .btn{ animation:none !important; opacity:1 !important; transform:none !important; }
+  }
+
+  @media (max-width:420px){
+    .letter{ padding:30px 22px 24px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="sky" aria-hidden="true">
+  <div class="balloon b1"></div>
+  <div class="balloon b2"></div>
+  <div class="balloon b3"></div>
+  <div class="balloon b4"></div>
+  <div class="balloon b5"></div>
+  <div class="balloon b6"></div>
+  <div class="balloon b7"></div>
+</div>
+
+<main class="stage">
+  <div class="badge"><span>18</span></div>
+  <p class="eyebrow">HAPPY BIRTHDAY MERO XORI,BUDI,BABY,MOMMY</p>
+  <h1>Happy Birthday</h1>
+  <p class="name">GEDU BABY <span class="heart">❤️</span></p>
+  <p class="tagline">Xori <strong>18</strong> pugi saki bau balla 17 man.</p>
+  <button class="btn" id="openBtn">Open Letter 💌</button>
+</main>
+
+<div class="overlay" id="overlay">
+  <div class="letter" role="dialog" aria-modal="true" aria-label="Birthday letter">
+    <button class="close-btn" id="closeBtn" aria-label="Close letter">✕</button>
+    <p class="letter-eyebrow">For MY Gedu Baby 💝</p>
+    <p class="letter-body">happy birthday gedu baby man like hai k vanni ho rw man ta dami xes kre ajai dami vai kre daddy sanga badi niu nakhoj ani man kissie dey vanda khuru khuru dey ani pic pathauni vanda khuru khuru patha ani man euta kura yrr jokes aside man happy birthday yrr 18 pugis man ma tw balla 17 pugna laxu ajai alli 3 mahina jati paxi yrr suddi vai sakis man ta tw teini gedu baby hos kre mero hai so happy birthday good luck tero 18 th year on earth ko lagi man ani like i always say man ma tero picha xodni intention xaina kre mero man so hai savdhan man and love u man mwahh</p>
+    <p class="signoff">— Nayan Daddy 🎂</p>
+  </div>
+</div>
+
+<script>
+  const openBtn = document.getElementById('openBtn');
+  const closeBtn = document.getElementById('closeBtn');
+  const overlay = document.getElementById('overlay');
+
+  function burstConfetti(){
+    const colors = ['#FF6B6B','#FFA94D','#FFD93D','#7FD8BE'];
+    const count = 40;
+    for(let i=0;i<count;i++){
+      const piece = document.createElement('div');
+      piece.className = 'confetti-piece';
+      piece.style.left = Math.random()*100 + 'vw';
+      piece.style.background = colors[Math.floor(Math.random()*colors.length)];
+      piece.style.animationDuration = (2.2 + Math.random()*1.6) + 's';
+      piece.style.borderRadius = Math.random() > 0.5 ? '50%' : '2px';
+      document.body.appendChild(piece);
+      setTimeout(()=>piece.remove(), 4200);
+    }
+  }
+
+  openBtn.addEventListener('click', () => {
+    overlay.classList.add('show');
+    burstConfetti();
+  });
+
+  function closeLetter(){
+    overlay.classList.remove('show');
+  }
+
+  closeBtn.addEventListener('click', closeLetter);
+  overlay.addEventListener('click', (e) => {
+    if(e.target === overlay) closeLetter();
+  });
+  document.addEventListener('keydown', (e) => {
+    if(e.key === 'Escape') closeLetter();
+  });
+</script>
+
+</body>
+</html>
